@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_three_way_cmh",
+  "source_file": "G06三維.sas",
+  "source_blob_sha": "ac272235bf23bd729b3d9cc4df347bccb7e242a5",
+  "source_commit": "7f42ffe3dc05d505e9a1c9382af7b5cb8178dc61",
+  "notes": "first two sections (lines 1-193) of the 3-way PROC FREQ CMH analysis; inline data unchanged"
+}

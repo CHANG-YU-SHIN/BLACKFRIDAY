@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_two_way_freq",
+  "source_file": "G06二維.sas",
+  "source_blob_sha": "a8a837e4c84ec24a2257b88c6132adfe0ecfead3",
+  "source_commit": "7f42ffe3dc05d505e9a1c9382af7b5cb8178dc61",
+  "notes": "whole script: 2-way PROC FREQ tables on the weighted Black Friday counts; inline cell-count data, unchanged"
+}

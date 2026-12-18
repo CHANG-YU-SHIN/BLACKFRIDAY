@@ -1,0 +1,1277 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          data g06;
+5          do y=1 to 3; do marital_statusa= 1 to 2;
+6          do age= 1 to 7;
+7          do gender=1 to 2;
+8          input w @@;
+9          output;
+10         end; end; end;
+11         end;input;
+12         cards ;
+55         ;
+NOTE: LOST CARD.
+RULE:     ----+----1----+----2
+1         9754.5 4953.5
+2         59053.5 17940.5
+3         101135.5 29389.5
+4         48687.5 16305.5
+5         9273.5 3059.5
+6         7155.5 3484.5
+7         5786.5 1844.5
+8         0.5 0.5
+9         14524.5 6177.5
+10        64207.5 19599.5
+11        32392.5 10115.5
+12        22397.5 9797.5
+13        20829.5 6105.5
+14        10188.5 3085.5
+15        6884.5 3582.5
+16        41533.5 12494.5
+17        70311.5 19671.5
+18        33796.5 11308.5
+19        6262.5 2044.5
+20        4916.5 2264.5
+21        3942.5 1318.5
+22        0.5 0.5
+23        10107.5 4122.5
+24        44312.5 13451.5
+25        22139.5 6926.5
+26        15500.5 6635.5
+27        14380.5 4092.5
+28        6659.5 1943.5
+29        3237.5 1552.5
+30        19261.5 5280.5
+31        32087.5 1195.5
+32        15327.5 4857.5
+33        2662.5 852.5
+34        2170.5 892.5
+35        1706.5 524.5
+36        0.5 0.5
+37        4658.5 1690.5
+38        20465.5 5569.5
+39        9703.5 2871.5
+40        6901.5 2720.5
+41        6369.5 1587.5
+42        2800.5 743.5
+y=4 marital_statusa=3 age=8 gender=3 w=743.5 _ERROR_=1 _N_=1
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.G06 has 84 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+56         proc print;
+57
+58         proc freq; tables gender*y/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+59         run;
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+60         data g0622; set g06;
+61         if y in (1, 2);
+62         proc freq; tables gender*y/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0622 has 56 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+63         run;
+NOTE: There were 56 observations read from the data set WORK.G0622.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.17 seconds
+      cpu time            0.17 seconds
+      
+
+64         data g0622; set g06;
+65         if y in (1, 3);
+66         proc freq; tables gender*y/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0622 has 56 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+67         run;
+NOTE: There were 56 observations read from the data set WORK.G0622.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.12 seconds
+      
+
+68         data g0623; set g06;
+69         if y in (2,3 );
+70         proc freq; tables gender*y/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0623 has 56 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+71         run;
+NOTE: There were 56 observations read from the data set WORK.G0623.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.09 seconds
+      cpu time            0.09 seconds
+      
+
+72         /*X1*Y*/
+73         data g0621; set g06;
+74         if age in (1, 2) and y in (1,2);
+75         proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+76         run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+77         data g0621; set g06;
+78         if age in (1, 3) and y in (1,2);
+79         proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+80         run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+81         data g0621; set g06;
+82         if age in (1, 4) and y in (1,2);
+83         proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+84         run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+85         data g0621; set g06;
+86         if age in (1, 5) and y in (1,2);
+87         proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+88         run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+89         data g0621; set g06;
+90         if age in (1, 6) and y in (1,2);
+91         proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+92         run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+93         data g0621; set g06;
+94         if age in (1, 7) and y in (1,2);
+95         proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+96         run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+97         data g0621; set g06;
+98         if age in (2, 3) and y in (1,2);
+99         proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+100        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.13 seconds
+      cpu time            0.13 seconds
+      
+
+101        data g0621; set g06;
+102        if age in (2, 4) and y in (1,2);
+103        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+104        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.11 seconds
+      
+
+105        data g0621; set g06;
+106        if age in (2, 5) and y in (1,2);
+107        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+108        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+109        data g0621; set g06;
+110        if age in (2, 6) and y in (1,2);
+111        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+112        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+113        data g0621; set g06;
+114        if age in (2, 7) and y in (1,2);
+115        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+116        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+117        data g0621; set g06;
+118        if age in (3, 4) and y in (1,2);
+119        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+120        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.14 seconds
+      cpu time            0.14 seconds
+      
+
+121        data g0621; set g06;
+122        if age in (3, 5) and y in (1,2);
+123        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+124        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+125        data g0621; set g06;
+126        if age in (3, 6) and y in (1,2);
+127        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+128        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+129        data g0621; set g06;
+130        if age in (3, 7) and y in (1,2);
+131        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+132        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+133        data g0622; set g06;
+134        if age in (4, 5) and y in (1,2);
+135        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0622 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+136        run;
+NOTE: There were 16 observations read from the data set WORK.G0622.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.06 seconds
+      cpu time            0.06 seconds
+      
+
+137        data g0621; set g06;
+138        if age in (4, 6) and y in (1,2);
+139        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+140        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+141        data g0621; set g06;
+142        if age in (4, 7 ) and y in (1,2);
+143        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+144        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+145        data g0623; set g06;
+146        if age in (5,6 ) and y in (1,2);
+147        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0623 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+148        run;
+NOTE: There were 16 observations read from the data set WORK.G0623.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+149        data g0621; set g06;
+150        if age in (5, 7) and y in (1,2);
+151        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+152        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+153        data g0623; set g06;
+154        if age in (6,7 ) and y in (1,2);
+155        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0623 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+156        run;
+NOTE: There were 16 observations read from the data set WORK.G0623.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+157
+158
+159        data g0621; set g06;
+160        if age in (1, 2) and y in (1,3);
+161        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+162        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+163        data g0621; set g06;
+164        if age in (1, 3) and y in (1,3);
+165        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+166        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+167        data g0621; set g06;
+168        if age in (1, 4) and y in (1,3);
+169        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+170        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+171        data g0621; set g06;
+172        if age in (1, 5) and y in (1,3);
+173        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+174        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+175        data g0621; set g06;
+176        if age in (1, 6) and y in (1,3);
+177        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+178        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+179        data g0621; set g06;
+180        if age in (1, 7) and y in (1,3);
+181        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+182        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+183        data g0621; set g06;
+184        if age in (2, 3) and y in (1,3);
+185        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+186        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+187        data g0621; set g06;
+188        if age in (2, 4) and y in (1,3);
+189        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+190        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+191        data g0621; set g06;
+192        if age in (2, 5) and y in (1,3);
+193        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+194        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+195        data g0621; set g06;
+196        if age in (2, 6) and y in (1,3);
+197        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+198        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+199        data g0621; set g06;
+200        if age in (2, 7) and y in (1,3);
+201        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+202        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+203        data g0621; set g06;
+204        if age in (3, 4) and y in (1,3);
+205        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+206        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+207        data g0621; set g06;
+208        if age in (3, 5) and y in (1,3);
+209        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+210        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+211        data g0621; set g06;
+212        if age in (3, 6) and y in (1,3);
+213        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+214        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+215        data g0621; set g06;
+216        if age in (3, 7) and y in (1,3);
+217        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+218        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+219        data g0622; set g06;
+220        if age in (4, 5) and y in (1,3);
+221        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0622 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+222        run;
+NOTE: There were 16 observations read from the data set WORK.G0622.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.04 seconds
+      cpu time            0.04 seconds
+      
+
+223        data g0621; set g06;
+224        if age in (4, 6) and y in (1,3);
+225        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+226        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+227        data g0621; set g06;
+228        if age in (4, 7 ) and y in (1,3);
+229        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+230        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+231        data g0623; set g06;
+232        if age in (5,6 ) and y in (1,3);
+233        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0623 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+234        run;
+NOTE: There were 16 observations read from the data set WORK.G0623.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+235        data g0621; set g06;
+236        if age in (5, 7) and y in (1,3);
+237        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+238        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+239        data g0623; set g06;
+240        if age in (6,7 ) and y in (1,3);
+241        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0623 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+242        run;
+NOTE: There were 16 observations read from the data set WORK.G0623.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+243
+244
+245        data g0621; set g06;
+246        if age in (1, 2) and y in (2,3);
+247        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+248        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+249        data g0621; set g06;
+250        if age in (1, 3) and y in (2,3);
+251        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+252        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+253        data g0621; set g06;
+254        if age in (1, 4) and y in (2,3);
+255        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+256        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+257        data g0621; set g06;
+258        if age in (1, 5) and y in (2,3);
+259        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+260        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+261        data g0621; set g06;
+262        if age in (1, 6) and y in (2,3);
+263        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+264        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+265        data g0621; set g06;
+266        if age in (1, 7) and y in (2,3);
+267        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+268        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+269        data g0621; set g06;
+270        if age in (2, 3) and y in (2,3);
+271        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+272        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+273        data g0621; set g06;
+274        if age in (2, 4) and y in (2,3);
+275        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+276        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.05 seconds
+      cpu time            0.05 seconds
+      
+
+277        data g0621; set g06;
+278        if age in (2, 5) and y in (2,3);
+279        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+280        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+281        data g0621; set g06;
+282        if age in (2, 6) and y in (2,3);
+283        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+284        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+285        data g0621; set g06;
+286        if age in (2, 7) and y in (2,3);
+287        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+288        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+289        data g0621; set g06;
+290        if age in (3, 4) and y in (2,3);
+291        proc freq; tables y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+292        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.07 seconds
+      cpu time            0.07 seconds
+      
+
+293        data g0621; set g06;
+294        if age in (3, 5) and y in (2,3);
+295        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+296        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+297        data g0621; set g06;
+298        if age in (3, 6) and y in (2,3);
+299        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+300        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+301        data g0621; set g06;
+302        if age in (3, 7) and y in (2,3);
+303        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+304        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+305        data g0622; set g06;
+306        if age in (4, 5) and y in (2,3);
+307        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0622 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+308        run;
+NOTE: There were 16 observations read from the data set WORK.G0622.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+309        data g0621; set g06;
+310        if age in (4, 6) and y in (2,3);
+311        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+312        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.03 seconds
+      cpu time            0.03 seconds
+      
+
+313        data g0621; set g06;
+314        if age in (4, 7 ) and y in (2,3);
+315        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+316        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+317        data g0623; set g06;
+318        if age in (5,6 ) and y in (2,3);
+319        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0623 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+320        run;
+NOTE: There were 16 observations read from the data set WORK.G0623.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+321        data g0621; set g06;
+322        if age in (5, 7) and y in (2,3);
+323        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0621 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+324        run;
+NOTE: There were 16 observations read from the data set WORK.G0621.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+325        data g0623; set g06;
+326        if age in (6,7 ) and y in (2,3);
+327        proc freq; tables  y*age/all;weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G0623 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+328        run;
+NOTE: There were 16 observations read from the data set WORK.G0623.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
