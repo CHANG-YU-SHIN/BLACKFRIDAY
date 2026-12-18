@@ -1,0 +1,151 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3
+4          data g06;
+5          do y=1 to 3; do marital_statusa= 1 to 2;
+6           do age= 1 to 7;
+7          do gender=1 to 2;
+8          input w @@;
+9          output;
+10         end; end; end;
+11         end;input;
+12         cards ;
+56         ;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.G06 has 84 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+57         /*ODS PDF FILE="C:\Users\ASIS\Desktop\ch3_table 3.3.pdf";*/
+58         PROC freq ; weight w;
+59         tables marital_statusa*age*y / cmh chisq measures;
+60         RUN;
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61         data g06; set g06;
+62         if age in (1,2) and y in (1,2);
+63         PROC freq ; weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G06 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+64         tables marital_statusa*age*y / cmh chisq measures;
+65         RUN;
+NOTE: There were 16 observations read from the data set WORK.G06.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+66
+67
+68         data g06;
+69         do y=1 to 3; do marital_statusa= 1 to 2;
+70          do age= 1 to 7;
+71         do gender=1 to 2;
+72         input w @@;
+73         output;
+74         end; end; end;
+75         end;input;
+76         cards ;
+120        ;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.G06 has 84 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+121        /*ODS PDF FILE="C:\Users\ASIS\Desktop\ch3_table 3.3.pdf";*/
+122        PROC freq ; weight w;
+123        tables marital_statusa*age*y / cmh chisq measures;
+124        RUN;
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+125        data g06; set g06;
+126        if age in (1,2) and y in (1,3);
+127        PROC freq ; weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G06 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+128        tables marital_statusa*age*y / cmh chisq measures;
+129        RUN;
+NOTE: There were 16 observations read from the data set WORK.G06.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+130
+131
+132        data g06;
+133        do y=1 to 3; do marital_statusa= 1 to 2;
+134         do age= 1 to 7;
+135        do gender=1 to 2;
+136        input w @@;
+137        output;
+138        end; end; end;
+139        end;input;
+140        cards ;
+184        ;
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.G06 has 84 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+185        /*ODS PDF FILE="C:\Users\ASIS\Desktop\ch3_table 3.3.pdf";*/
+186        PROC freq ; weight w;
+187        tables marital_statusa*age*y / cmh chisq measures;
+188        RUN;
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+189        data g06; set g06;
+190        if age in (1,2) and y in (2,3);
+191        PROC freq ; weight w;
+
+NOTE: There were 84 observations read from the data set WORK.G06.
+NOTE: The data set WORK.G06 has 16 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+192        tables marital_statusa*age*y / cmh chisq measures;
+193        RUN;
+NOTE: There were 16 observations read from the data set WORK.G06.
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+194
+195

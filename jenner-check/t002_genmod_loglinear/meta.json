@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_genmod_loglinear",
+  "source_file": "G06模型.sas",
+  "source_blob_sha": "bc38727fca5839300cc1a02edabe3349f4fcd86f",
+  "source_commit": "7f42ffe3dc05d505e9a1c9382af7b5cb8178dc61",
+  "notes": "log-linear PROC GENMOD (Poisson) model sequence; inline data unchanged; the first model step (its OBSTAT option is not a documented GENMOD option, OBSTATS is) is left out"
+}

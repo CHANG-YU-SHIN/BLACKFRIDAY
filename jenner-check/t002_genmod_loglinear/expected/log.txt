@@ -1,0 +1,242 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          /*X1:�~�֡G1: 0-17, 2:18-25, 3:26-35, 4:36-45, 5:46-50, 6:51-55, 7:55+
+4
+5          X2:�ʧO(Gender) 1:M 2:F
+6
+7          X3:�B�ê��A(Marital_Status) 0:���B 1:�w�B
+8          Y1:3�ز��~���ʶR����*/
+9          data G06;
+10         do y=1 to 3; do mari= 1 to 2;
+11          do age= 1 to 7;
+12         do gender=1 to 2;
+13         input w @@;
+14         output;
+15         end; end; end;
+16         end;input;
+17         cards ;
+60         ;
+NOTE: LOST CARD.
+RULE:     ----+----1----+----2
+1         9754.5 4953.5
+2         59053.5 17940.5
+3         101135.5 29389.5
+4         48687.5 16305.5
+5         9273.5 3059.5
+6         7155.5 3484.5
+7         5786.5 1844.5
+8         0.5 0.5
+9         14524.5 6177.5
+10        64207.5 19599.5
+11        32392.5 10115.5
+12        22397.5 9797.5
+13        20829.5 6105.5
+14        10188.5 3085.5
+15        6884.5 3582.5
+16        41533.5 12494.5
+17        70311.5 19671.5
+18        33796.5 11308.5
+19        6262.5 2044.5
+20        4916.5 2264.5
+21        3942.5 1318.5
+22        0.5 0.5
+23        10107.5 4122.5
+24        44312.5 13451.5
+25        22139.5 6926.5
+26        15500.5 6635.5
+27        14380.5 4092.5
+28        6659.5 1943.5
+29        3237.5 1552.5
+30        19261.5 5280.5
+31        32087.5 1195.5
+32        15327.5 4857.5
+33        2662.5 852.5
+34        2170.5 892.5
+35        1706.5 524.5
+36        0.5 0.5
+37        4658.5 1690.5
+38        20465.5 5569.5
+39        9703.5 2871.5
+40        6901.5 2720.5
+41        6369.5 1587.5
+42        2800.5 743.5
+y=4 mari=3 age=8 gender=3 w=743.5 _ERROR_=1 _N_=1
+
+NOTE: Jenner went to a new line when the INPUT statement reached past the end of a line.
+NOTE: The data set WORK.G06 has 84 observations and 5 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+61         *proc print;
+62         proc genmod; class  y age gender mari;
+63         model  w=   y|age|gender y|age|mari  y|gender|mari age|gender|mari /dist=poi link=log type3 p r;
+64         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.32 seconds
+      cpu time            0.38 seconds
+      
+
+65         proc genmod; class  y age gender mari;
+66         model  w=   y|age|gender y|age|mari  y|gender|mari /dist=poi link=log type3 p r;
+67         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.16 seconds
+      cpu time            0.20 seconds
+      
+
+68         proc genmod; class  y age gender mari;
+69         model  w=   y|age|gender y|age|mari  age|gender|mari /dist=poi link=log type3 p r;
+70         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.24 seconds
+      
+
+71         proc genmod; class  y age gender mari;
+72         model  w=   y|age|mari  y|gender|mari age|gender|mari /dist=poi link=log type3 p r;
+73         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.18 seconds
+      
+
+74         proc genmod; class  y age gender mari;
+75         model  w=   y|age|gender  y|gender|mari age|gender|mari/dist=poi link=log type3 p r;
+76         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.15 seconds
+      cpu time            0.18 seconds
+      
+
+77         proc genmod; class  y age gender mari;
+78         model w=  y age|gender|mari/dist=poi link=log type3 p r;
+79         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+80         proc genmod; class  y age gender mari;
+81         model w=  age y|gender|mari/dist=poi link=log type3 p r;
+82         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+83         proc genmod; class  y age gender mari;
+84         model w=  gender y|age|mari/dist=poi link=log type3 p r;
+85         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+86         proc genmod; class  y age gender mari;
+87         model w=  mari y|age|gender/dist=poi link=log type3 p r;
+88         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+89         proc genmod; class  y age gender mari;
+90         model w=  y|age/dist=poi link=log type3 p r;
+91         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+92         proc genmod; class  y age gender mari;
+93         model w=  y|gender/dist=poi link=log type3 p r;
+94         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+95         proc genmod; class  y age gender mari;
+96         model w=  y|mari/dist=poi link=log type3 p r;
+97         run;proc genmod; class  y age gender mari;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+98         model w=  age|gender/dist=poi link=log type3 p r;
+99         run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+100        proc genmod; class  y age gender mari;
+101        model w=  age|mari/dist=poi link=log type3 p r;
+102        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+103        proc genmod; class  y age gender mari;
+104        model w=  gender|mari/dist=poi link=log type3 p r;
+105        run;
+NOTE: Algorithm converged.
+NOTE: PROCEDURE GENMOD used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107        /*proc genmod; class  y mari age gender;
+108        model  w=   y mari|age|gender /dist=poi link=log type3 p r;
+109        run;
+110        proc genmod; class  y mari age gender;
+111        model  w=   y|mari /dist=poi link=log type3 p r;
+112        run;
+113        /*proc genmod; class  y mari age gender;
+114        model  w=   y mari age|gender /dist=poi link=log type3 p r;
+115        run;
+116        /*
+117        proc genmod; class  y mari age gender;
+118        model  w=  y| mari y|age y|gender mari|age mari|gender age|gender/dist=poi link=log type3 p r;
+119        run;
+120        proc genmod; class  y mari age gender;
+121        model  w=   y|age y|gender mari|age mari|gender age|gender/dist=poi link=log type3 p r;
+122        run;
+123        proc genmod; class  y mari age gender;
+124        model  w=   y|age  mari|age mari|gender age|gender/dist=poi link=log type3 p r;
+125        run;
+126        proc genmod; class  y mari age gender;
+127        model  w=   y|age y|gender  mari|gender age|gender/dist=poi link=log type3 p r;
+128        run;
+129        /*proc genmod; class  y mari age gender;
+130        model  w=   y|age y|gender mari|age  age|gender/dist=poi link=log type3 p r;
+131        run;
+132        proc genmod; class  y mari age gender;
+133        model  w=   y|age y|gender mari|age mari|gender /dist=poi link=log type3 p r;
+134        run;
+135        proc genmod; class  y mari age gender;
+136        model  w=   y  mari|age mari|gender age|gender/dist=poi link=log type3 p r;
+137        run;
+138        proc genmod; class  y mari age gender;
+139        model  w=  mari  y|age y|gender  age|gender/dist=poi link=log type3 p r;
+140        run;*/
